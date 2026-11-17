@@ -16,6 +16,7 @@
   >
 
   <title>Notificaciones</title>
+  <meta name="arcos-version" content="2026.11.17-filtros-completos-v4">
 
   <style>
 
@@ -159,16 +160,6 @@
         #d19a00;
     }
 
-    .notificacion.con-foto {
-      cursor:
-        pointer;
-    }
-
-    .notificacion.con-foto:active {
-      transform:
-        scale(.99);
-    }
-
     .titulo {
       font-size:
         16px;
@@ -208,20 +199,6 @@
         700;
     }
 
-    .ver-foto {
-      margin-top:
-        10px;
-
-      color:
-        #238c45;
-
-      font-size:
-        13px;
-
-      font-weight:
-        800;
-    }
-
     .estado {
       background:
         white;
@@ -256,146 +233,42 @@
         #9b3333;
     }
 
-    .modal-fondo {
-      display:
-        none;
 
-      position:
-        fixed;
+    /* Se conservan las tarjetas, fotografías y caché V4 de Arcos. */
+    .notificacion.con-foto { cursor:pointer; }
+    .notificacion.con-foto:active { transform:scale(.99); }
+    .ver-foto { margin-top:10px;color:#238c45;font-size:13px;font-weight:800; }
+    .modal-fondo { display:none;position:fixed;inset:0;z-index:10000;padding:18px;background:rgba(10,25,45,.62);align-items:center;justify-content:center; }
+    .modal-foto { width:100%;max-width:430px;background:white;border-radius:24px;padding:20px;text-align:center;box-shadow:0 10px 32px rgba(0,0,0,.20); }
+    .modal-foto h2 { margin:0 0 8px;font-size:22px; }
+    .modal-placas { min-height:20px;margin-bottom:12px;color:#425b6c;font-size:15px;font-weight:800; }
+    .modal-estado { padding:22px 10px;color:#718198;font-size:14px;line-height:1.45; }
+    .modal-imagen { display:none;width:100%;max-height:58vh;object-fit:contain;border-radius:16px;background:#f4f7fb; }
+    .modal-cerrar { width:100%;min-height:52px;margin-top:14px;border:none;border-radius:15px;background:#204d5d;color:white;font-size:15px;font-weight:800;cursor:pointer; }
 
-      inset:
-        0;
-
-      z-index:
-        10000;
-
-      padding:
-        18px;
-
-      background:
-        rgba(10,25,45,.62);
-
-      align-items:
-        center;
-
-      justify-content:
-        center;
-    }
-
-    .modal-foto {
-      width:
-        100%;
-
-      max-width:
-        430px;
-
-      background:
-        white;
-
-      border-radius:
-        24px;
-
-      padding:
-        20px;
-
-      text-align:
-        center;
-
-      box-shadow:
-        0 10px 32px
-        rgba(0,0,0,.20);
-    }
-
-    .modal-foto h2 {
-      margin:
-        0 0 8px;
-
-      font-size:
-        22px;
-    }
-
-    .modal-placas {
-      min-height:
-        20px;
-
-      margin-bottom:
-        12px;
-
-      color:
-        #425b6c;
-
-      font-size:
-        15px;
-
-      font-weight:
-        800;
-    }
-
-    .modal-estado {
-      padding:
-        22px 10px;
-
-      color:
-        #718198;
-
-      font-size:
-        14px;
-
-      line-height:
-        1.45;
-    }
-
-    .modal-imagen {
-      display:
-        none;
-
-      width:
-        100%;
-
-      max-height:
-        58vh;
-
-      object-fit:
-        contain;
-
-      border-radius:
-        16px;
-
-      background:
-        #f4f7fb;
-    }
-
-    .modal-cerrar {
-      width:
-        100%;
-
-      min-height:
-        52px;
-
-      margin-top:
-        14px;
-
-      border:
-        none;
-
-      border-radius:
-        15px;
-
-      background:
-        #204d5d;
-
-      color:
-        white;
-
-      font-size:
-        15px;
-
-      font-weight:
-        800;
-
-      cursor:
-        pointer;
-    }
+    /* Nuevos filtros, con el mismo aspecto de la bandeja existente. */
+    .filtros-notificaciones { margin:0 0 12px; }
+    .filtros-rapidos { display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-bottom:10px; }
+    .filtro-chip { width:100%;min-width:0;min-height:44px;padding:9px 3px;border:1px solid #dbe5ea;border-radius:22px;background:white;color:#204d5d;font-size:12px;font-weight:800;cursor:pointer;white-space:nowrap; }
+    .filtro-chip.activo { background:#204d5d;border-color:#204d5d;color:white; }
+    .filtro-chip:disabled { opacity:.6; }
+    .filtro-personalizado { display:none;padding:14px;border:1px solid #dce5ec;border-radius:18px;background:white;margin:0 0 12px; }
+    .filtro-personalizado.abierto { display:block; }
+    .encabezado-form { margin:0 0 12px;font-weight:800;font-size:14px; }
+    .filtro-campos { display:grid;grid-template-columns:1fr 1fr;gap:10px; }
+    .filtro-campo { display:flex;flex-direction:column;gap:5px;min-width:0; }
+    .filtro-campo.categoria { grid-column:1/-1; }
+    .filtro-campo label { color:#52697a;font-size:12px;font-weight:800; }
+    .filtro-campo input,.filtro-campo select { min-width:0;width:100%;height:45px;padding:0 9px;border:1px solid #cad8e1;border-radius:12px;background:white;color:#204d5d;font-size:14px; }
+    .filtro-acciones { display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:13px; }
+    .filtro-acciones button { border:none;border-radius:12px;min-height:44px;font-size:13px;font-weight:800;cursor:pointer; }
+    .filtro-acciones .buscar { background:#238c45;color:white; }
+    .filtro-acciones .restablecer { background:#edf3f6;color:#204d5d; }
+    .resumen-filtros { min-height:17px;margin:0 1px 12px;color:#718198;font-size:12px; }
+    .cargar-mas { display:none;width:100%;min-height:51px;margin:17px 0 0;border:2px solid #204d5d;border-radius:15px;background:white;color:#204d5d;font-size:15px;font-weight:800;cursor:pointer; }
+    .cargar-mas.visible { display:block; }
+    .cargar-mas:disabled { opacity:.55; }
+    @media(max-width:345px){ .filtros-rapidos{grid-template-columns:repeat(2,minmax(0,1fr))} .filtro-campos{grid-template-columns:1fr} .filtro-campo.categoria{grid-column:auto} }
 
   </style>
 
@@ -415,7 +288,7 @@
           🔔 Notificaciones
         </h1>
 
-        <div class="sub">
+        <div class="sub" id="subtituloNotificaciones">
           Tus 50 avisos más recientes
         </div>
 
@@ -431,6 +304,41 @@
     </div>
 
 
+
+    <div class="filtros-notificaciones">
+      <div class="filtros-rapidos" aria-label="Filtros de notificaciones">
+        <button type="button" class="filtro-chip activo" data-categoria="TODAS" onclick="aplicarFiltroRapido('TODAS')">Todas</button>
+        <button type="button" class="filtro-chip" data-categoria="INGRESOS" onclick="aplicarFiltroRapido('INGRESOS')">🚘 Ingresos</button>
+        <button type="button" class="filtro-chip" data-categoria="RECORRIDOS" onclick="aplicarFiltroRapido('RECORRIDOS')">🛡️ Recorridos</button>
+        <button type="button" class="filtro-chip" data-categoria="BASURA" onclick="aplicarFiltroRapido('BASURA')">🗑️ Basura</button>
+        <button type="button" class="filtro-chip" data-categoria="SALIDAS" onclick="aplicarFiltroRapido('SALIDAS')">🚪 Salidas</button>
+        <button type="button" class="filtro-chip" data-categoria="PERSONALIZAR" onclick="abrirFiltrosPersonalizados()">⚙️ Personalizar</button>
+      </div>
+      <div id="panelFiltrosPersonalizados" class="filtro-personalizado">
+        <p class="encabezado-form">Buscar en el historial</p>
+        <div class="filtro-campos">
+          <div class="filtro-campo categoria">
+            <label for="categoriaBuscar">Categoría</label>
+            <select id="categoriaBuscar">
+              <option value="TODAS">Todas las notificaciones</option>
+              <option value="INGRESOS">Ingresos</option>
+              <option value="RECORRIDOS">Recorridos de seguridad</option>
+              <option value="BASURA">Basura</option>
+              <option value="SALIDAS">Salidas</option>
+              <option value="OTROS">Otros avisos</option>
+            </select>
+          </div>
+          <div class="filtro-campo"><label for="fechaDesde">Desde</label><input type="date" id="fechaDesde"></div>
+          <div class="filtro-campo"><label for="fechaHasta">Hasta</label><input type="date" id="fechaHasta"></div>
+        </div>
+        <div class="filtro-acciones">
+          <button class="buscar" type="button" id="btnBuscarHistorial" onclick="buscarNotificacionesPersonalizadas()">🔎 Buscar</button>
+          <button class="restablecer" type="button" id="btnLimpiarHistorial" onclick="restaurarNotificacionesRecientes()">Ver recientes</button>
+        </div>
+      </div>
+    </div>
+    <div id="resumenFiltros" class="resumen-filtros" role="status" aria-live="polite"></div>
+
     <div
       id="lista"
       class="lista"
@@ -445,51 +353,21 @@
 
     </div>
 
+    <button type="button" id="btnCargarMas" class="cargar-mas" onclick="cargarMasNotificaciones()">MOSTRAR MÁS NOTIFICACIONES</button>
+
   </div>
 
 </div>
 
 
-<div
-  id="modalFotoPlacas"
-  class="modal-fondo"
-  onclick="cerrarModalFotoPlacasDesdeFondo(event)"
->
-
+<div id="modalFotoPlacas" class="modal-fondo" onclick="cerrarModalFotoPlacasDesdeFondo(event)">
   <div class="modal-foto">
-
-    <h2>
-      📷 Foto de placas
-    </h2>
-
-    <div
-      id="modalPlacasTexto"
-      class="modal-placas"
-    ></div>
-
-    <div
-      id="modalFotoEstado"
-      class="modal-estado"
-    >
-      Cargando fotografía...
-    </div>
-
-    <img
-      id="modalFotoImagen"
-      class="modal-imagen"
-      alt="Foto de placas"
-    >
-
-    <button
-      type="button"
-      class="modal-cerrar"
-      onclick="cerrarModalFotoPlacas()"
-    >
-      CERRAR
-    </button>
-
+    <h2>📷 Foto de placas</h2>
+    <div id="modalPlacasTexto" class="modal-placas"></div>
+    <div id="modalFotoEstado" class="modal-estado">Cargando fotografía...</div>
+    <img id="modalFotoImagen" class="modal-imagen" alt="Foto de placas">
+    <button type="button" class="modal-cerrar" onclick="cerrarModalFotoPlacas()">CERRAR</button>
   </div>
-
 </div>
 
 
@@ -522,1615 +400,580 @@
     name="token"
   >
 
-  <input
-    id="campoIdAcceso"
-    name="idAcceso"
-  >
+  <input type="hidden" id="campoIdAcceso" name="idAcceso">
+  <input type="hidden" id="campoCategoria" name="categoria">
+  <input type="hidden" id="campoDesde" name="desde">
+  <input type="hidden" id="campoHasta" name="hasta">
+  <input type="hidden" id="campoPagina" name="pagina">
 
 </form>
 
 
 <script>
-
+/*
+ * Arcos del Poniente — filtros sobre notificaciones.html con caché V4.
+ * Conserva el mismo endpoint, POST + polling JSONP, caché, recarga por gesto,
+ * ver fotografía de placas, y funciones de navegación de la versión del usuario.
+ */
 const URL_BACKEND =
   "https://script.google.com/macros/s/AKfycbz_3pO_96W-JNPCzXC7uPehAf9UbgUb1QiQsd9s5F1oiNwxvrS_FRiL0G07UVsxPZE4/exec";
+const TOKEN = sessionStorage.getItem("tokenResidente") || "";
+let operacionActual = "";
+let consultas = 0;
+const MAX_CONSULTAS = 30;
+const CACHE_LOCAL_NOTIFICACIONES_V4 = "arcos_notificaciones_v4";
+let ACCION_ACTUAL = "";
+let CACHE_ACTUAL = null;
+let TOUCH_INICIO_Y = null;
+let REFRESCANDO_POR_GESTO = false;
 
+// Estado adicional de las búsquedas. No se guarda en el caché del residente.
+let filtroActual = {categoria:"TODAS", desde:"", hasta:"", pagina:1};
+let hayMasResultados = false;
+let resultadosAcumulados = 0;
+let contextoOperacionActual = null;
 
-const TOKEN =
-  sessionStorage.getItem(
-    "tokenResidente"
-  ) || "";
-
-
-let operacionActual =
-  "";
-
-
-let consultas =
-  0;
-
-
-const MAX_CONSULTAS =
-  30;
-
-
-const CACHE_LOCAL_NOTIFICACIONES_V4 =
-  "arcos_notificaciones_v4";
-
-let ACCION_ACTUAL =
-  "";
-
-let CACHE_ACTUAL =
-  null;
-
-let TOUCH_INICIO_Y =
-  null;
-
-let REFRESCANDO_POR_GESTO =
-  false;
-
-
-
-document.addEventListener(
-  "DOMContentLoaded",
-  function() {
-
-    if (
-      !TOKEN
-    ) {
-
-      window.location.href =
-        "login.html";
-
-      return;
-
-    }
-
-
-    iniciarNotificacionesRapidasV4_();
-
-
-    activarJaloneoActualizarV4_();
-
+// El comportamiento de inicio sigue siendo el de la última versión V4.
+document.addEventListener("DOMContentLoaded", function() {
+  if (!TOKEN) {
+    window.location.href = "login.html";
+    return;
   }
-);
-
-
+  iniciarNotificacionesRapidasV4_();
+  activarJaloneoActualizarV4_();
+});
 
 function volverMenu() {
-
-  window.location.href =
-    "menu.html";
-
+  window.location.href = "menu.html";
 }
-
-
 
 function claveCacheNotificacionesV4_() {
-
   try {
-
-    const residenteTexto =
-      sessionStorage.getItem(
-        "residente"
-      );
-
-
-    if (
-      !residenteTexto
-    ) {
-
-      return CACHE_LOCAL_NOTIFICACIONES_V4;
-
-    }
-
-
-    const residente =
-      JSON.parse(
-        residenteTexto
-      );
-
-
-    const id =
-      residente &&
-      residente.idResidente
-        ? String(
-            residente.idResidente
-          )
-        : "";
-
-
-    return id
-      ? (
-          CACHE_LOCAL_NOTIFICACIONES_V4 +
-          "_" +
-          id
-        )
-      : CACHE_LOCAL_NOTIFICACIONES_V4;
-
-  }
-  catch (error) {
-
+    const textoResidente = sessionStorage.getItem("residente");
+    if (!textoResidente) return CACHE_LOCAL_NOTIFICACIONES_V4;
+    const residente = JSON.parse(textoResidente);
+    const id = residente && residente.idResidente ? String(residente.idResidente) : "";
+    return id ? CACHE_LOCAL_NOTIFICACIONES_V4 + "_" + id : CACHE_LOCAL_NOTIFICACIONES_V4;
+  } catch (error) {
     return CACHE_LOCAL_NOTIFICACIONES_V4;
-
   }
-
 }
-
-
 
 function leerCacheNotificacionesV4_() {
-
   try {
-
-    const textoCache =
-      localStorage.getItem(
-        claveCacheNotificacionesV4_()
-      );
-
-
-    if (
-      !textoCache
-    ) {
-
-      return null;
-
-    }
-
-
-    const cache =
-      JSON.parse(
-        textoCache
-      );
-
-
-    if (
-      !cache ||
-      !Array.isArray(
-        cache.notificaciones
-      )
-    ) {
-
-      return null;
-
-    }
-
-
-    return cache;
-
-  }
-  catch (error) {
-
+    const textoCache = localStorage.getItem(claveCacheNotificacionesV4_());
+    if (!textoCache) return null;
+    const cache = JSON.parse(textoCache);
+    return cache && Array.isArray(cache.notificaciones) ? cache : null;
+  } catch (error) {
     return null;
-
   }
-
 }
 
-
-
-function guardarCacheNotificacionesV4_(
-  notificaciones,
-  version
-) {
-
+function guardarCacheNotificacionesV4_(notificaciones, version) {
+  CACHE_ACTUAL = {
+    notificaciones: Array.isArray(notificaciones) ? notificaciones : [],
+    version: String(version || ""),
+    fecha: Date.now()
+  };
   try {
-
-    CACHE_ACTUAL = {
-      notificaciones:
-        Array.isArray(
-          notificaciones
-        )
-          ? notificaciones
-          : [],
-
-      version:
-        String(
-          version || ""
-        ),
-
-      fecha:
-        Date.now()
-    };
-
-
-    localStorage.setItem(
-      claveCacheNotificacionesV4_(),
-      JSON.stringify(
-        CACHE_ACTUAL
-      )
-    );
-
+    localStorage.setItem(claveCacheNotificacionesV4_(), JSON.stringify(CACHE_ACTUAL));
+  } catch (error) {
+    // El caché solo acelera la carga. No debe bloquear las consultas.
   }
-  catch (error) {
-
-    /*
-     * Si falla el almacenamiento local,
-     * la bandeja sigue funcionando normalmente.
-     */
-
-  }
-
 }
-
-
 
 function iniciarNotificacionesRapidasV4_() {
-
-  CACHE_ACTUAL =
-    leerCacheNotificacionesV4_();
-
-
-  if (
-    CACHE_ACTUAL
-  ) {
-
-    /*
-     * Pintamos de inmediato lo último conocido.
-     */
-    pintarNotificaciones(
-      CACHE_ACTUAL.notificaciones
-    );
-
-
-    /*
-     * Después solo preguntamos si la versión cambió.
-     * Esto NO lee toda la hoja de notificaciones.
-     */
-    ejecutarOperacion(
-      "notificacionesVersion"
-    );
-
-    return;
-
+  CACHE_ACTUAL = leerCacheNotificacionesV4_();
+  filtroActual = {categoria:"TODAS", desde:"", hasta:"", pagina:1};
+  hayMasResultados = false;
+  resultadosAcumulados = 0;
+  document.getElementById("subtituloNotificaciones").textContent = "Tus 50 avisos más recientes";
+  document.getElementById("resumenFiltros").textContent = "";
+  document.getElementById("btnCargarMas").classList.remove("visible");
+  activarChipNotificaciones_("TODAS");
+  if (CACHE_ACTUAL) {
+    // La lista aparece inmediatamente desde el teléfono.
+    pintarNotificaciones(CACHE_ACTUAL.notificaciones);
+    ejecutarOperacion("notificacionesVersion");
+  } else {
+    // Primera visita: cargar las 50 más recientes.
+    cargarNotificaciones(true);
   }
-
-
-  /*
-   * Primera entrada con esta versión:
-   * necesitamos traer la bandeja completa una vez.
-   */
-  cargarNotificaciones(
-    true
-  );
-
 }
 
-
-
-function cargarNotificaciones(
-  forzar
-) {
-
-  if (
-    forzar
-  ) {
-
-    ejecutarOperacion(
-      "notificacionesListar"
-    );
-
-    return;
-
+function cargarNotificaciones(forzar) {
+  if (forzar) {
+    ejecutarOperacion("notificacionesListar");
+  } else {
+    iniciarNotificacionesRapidasV4_();
   }
-
-
-  iniciarNotificacionesRapidasV4_();
-
 }
 
+// ---------- Filtros nuevos ----------
+function activarChipNotificaciones_(categoria) {
+  document.querySelectorAll(".filtro-chip").forEach(function(boton) {
+    boton.classList.toggle("activo", boton.getAttribute("data-categoria") === categoria);
+  });
+}
 
+function activarCargaFiltro_(activo) {
+  document.querySelectorAll(".filtro-chip, #btnBuscarHistorial, #btnLimpiarHistorial").forEach(function(b) {
+    b.disabled = activo;
+  });
+  const botonMas = document.getElementById("btnCargarMas");
+  botonMas.disabled = activo;
+  botonMas.textContent = activo ? "BUSCANDO..." : "MOSTRAR MÁS NOTIFICACIONES";
+}
 
+function abrirFiltrosPersonalizados() {
+  if (operacionActual) return;
+  const panel = document.getElementById("panelFiltrosPersonalizados");
+  const abrir = !panel.classList.contains("abierto");
+  panel.classList.toggle("abierto", abrir);
+  if (abrir) {
+    document.getElementById("categoriaBuscar").value = filtroActual.categoria;
+    document.getElementById("fechaDesde").value = filtroActual.desde;
+    document.getElementById("fechaHasta").value = filtroActual.hasta;
+    activarChipNotificaciones_("PERSONALIZAR");
+  } else {
+    activarChipNotificaciones_((filtroActual.desde || filtroActual.hasta) ? "PERSONALIZAR" : filtroActual.categoria);
+  }
+}
+
+function aplicarFiltroRapido(categoria) {
+  if (operacionActual) return;
+  filtroActual = {categoria:categoria, desde:"", hasta:"", pagina:1};
+  document.getElementById("panelFiltrosPersonalizados").classList.remove("abierto");
+  activarChipNotificaciones_(categoria);
+  if (categoria === "TODAS") {
+    iniciarNotificacionesRapidasV4_();
+  } else {
+    buscarNotificacionesHistoricas_(false);
+  }
+}
+
+function buscarNotificacionesPersonalizadas() {
+  if (operacionActual) return;
+  const desde = document.getElementById("fechaDesde").value;
+  const hasta = document.getElementById("fechaHasta").value;
+  if (desde && hasta && desde > hasta) {
+    document.getElementById("resumenFiltros").textContent =
+      "La fecha inicial no puede ser posterior a la final.";
+    return;
+  }
+  filtroActual = {
+    categoria:document.getElementById("categoriaBuscar").value,
+    desde:desde,
+    hasta:hasta,
+    pagina:1
+  };
+  activarChipNotificaciones_("PERSONALIZAR");
+  // Sin condiciones se conserva la vista optimizada de las últimas 50.
+  if (filtroActual.categoria === "TODAS" && !desde && !hasta) {
+    iniciarNotificacionesRapidasV4_();
+  } else {
+    buscarNotificacionesHistoricas_(false);
+  }
+}
+
+function restaurarNotificacionesRecientes() {
+  if (operacionActual) return;
+  document.getElementById("categoriaBuscar").value = "TODAS";
+  document.getElementById("fechaDesde").value = "";
+  document.getElementById("fechaHasta").value = "";
+  aplicarFiltroRapido("TODAS");
+}
+
+function cargarMasNotificaciones() {
+  if (operacionActual || !hayMasResultados) return;
+  filtroActual.pagina += 1;
+  buscarNotificacionesHistoricas_(true);
+}
+
+function buscarNotificacionesHistoricas_(agregar) {
+  if (operacionActual) return;
+  if (!agregar) {
+    resultadosAcumulados = 0;
+    hayMasResultados = false;
+    document.getElementById("lista").innerHTML = '<div class="estado">Buscando notificaciones...</div>';
+    document.getElementById("resumenFiltros").textContent = "Consultando el historial...";
+  }
+  document.getElementById("subtituloNotificaciones").textContent = "Buscar avisos por tipo y fecha";
+  document.getElementById("btnCargarMas").classList.remove("visible");
+  ejecutarOperacion("notificacionesBuscar", "", {
+    agregar:!!agregar,
+    pagina:filtroActual.pagina,
+    categoria:filtroActual.categoria,
+    desde:filtroActual.desde,
+    hasta:filtroActual.hasta
+  });
+}
+
+// ---------- Actualización V4 con deslizamiento ----------
 function activarJaloneoActualizarV4_() {
-
-  document.addEventListener(
-    "touchstart",
-    function(evento) {
-
-      if (
-        window.scrollY <= 0 &&
-        evento.touches &&
-        evento.touches.length === 1
-      ) {
-
-        TOUCH_INICIO_Y =
-          evento.touches[0].clientY;
-
-      }
-      else {
-
-        TOUCH_INICIO_Y =
-          null;
-
-      }
-
-    },
-    {
-      passive:
-        true
+  document.addEventListener("touchstart", function(evento) {
+    if (window.scrollY <= 0 && evento.touches && evento.touches.length === 1) {
+      TOUCH_INICIO_Y = evento.touches[0].clientY;
+    } else {
+      TOUCH_INICIO_Y = null;
     }
-  );
+  }, {passive:true});
 
-
-  document.addEventListener(
-    "touchend",
-    function(evento) {
-
-      if (
-        TOUCH_INICIO_Y === null ||
-        REFRESCANDO_POR_GESTO
-      ) {
-
-        return;
-
-      }
-
-
-      const toque =
-        evento.changedTouches &&
-        evento.changedTouches[0]
-          ? evento.changedTouches[0]
-          : null;
-
-
-      if (
-        !toque
-      ) {
-
-        TOUCH_INICIO_Y =
-          null;
-
-        return;
-
-      }
-
-
-      const distancia =
-        toque.clientY -
-        TOUCH_INICIO_Y;
-
-
-      TOUCH_INICIO_Y =
-        null;
-
-
-      if (
-        distancia < 80 ||
-        window.scrollY > 0
-      ) {
-
-        return;
-
-      }
-
-
-      REFRESCANDO_POR_GESTO =
-        true;
-
-
-      mostrarIndicadorActualizandoV4_();
-
-
-      cargarNotificaciones(
-        true
-      );
-
-    },
-    {
-      passive:
-        true
+  document.addEventListener("touchend", function(evento) {
+    if (TOUCH_INICIO_Y === null || REFRESCANDO_POR_GESTO || operacionActual) return;
+    const toque = evento.changedTouches && evento.changedTouches[0];
+    if (!toque) { TOUCH_INICIO_Y = null; return; }
+    const distancia = toque.clientY - TOUCH_INICIO_Y;
+    TOUCH_INICIO_Y = null;
+    if (distancia < 80 || window.scrollY > 0) return;
+    REFRESCANDO_POR_GESTO = true;
+    mostrarIndicadorActualizandoV4_();
+    if (filtroActual.categoria === "TODAS" && !filtroActual.desde && !filtroActual.hasta) {
+      cargarNotificaciones(true);
+    } else {
+      filtroActual.pagina = 1;
+      buscarNotificacionesHistoricas_(false);
     }
-  );
-
+  }, {passive:true});
 }
-
-
 
 function mostrarIndicadorActualizandoV4_() {
-
-  let indicador =
-    document.getElementById(
-      "indicadorActualizandoV4"
-    );
-
-
-  if (
-    !indicador
-  ) {
-
-    indicador =
-      document.createElement(
-        "div"
-      );
-
-
-    indicador.id =
-      "indicadorActualizandoV4";
-
-
-    indicador.style.position =
-      "fixed";
-
-    indicador.style.top =
-      "12px";
-
-    indicador.style.left =
-      "50%";
-
-    indicador.style.transform =
-      "translateX(-50%)";
-
-    indicador.style.zIndex =
-      "9999";
-
-    indicador.style.padding =
-      "8px 13px";
-
-    indicador.style.borderRadius =
-      "18px";
-
-    indicador.style.background =
-      "rgba(25, 55, 75, .92)";
-
-    indicador.style.color =
-      "#fff";
-
-    indicador.style.fontSize =
-      "13px";
-
-    indicador.style.fontWeight =
-      "700";
-
-    indicador.style.boxShadow =
-      "0 4px 16px rgba(0,0,0,.18)";
-
-
-    document.body.appendChild(
-      indicador
-    );
-
+  let indicador = document.getElementById("indicadorActualizandoV4");
+  if (!indicador) {
+    indicador = document.createElement("div");
+    indicador.id = "indicadorActualizandoV4";
+    Object.assign(indicador.style, {
+      position:"fixed",top:"12px",left:"50%",transform:"translateX(-50%)",
+      zIndex:"9999",padding:"8px 13px",borderRadius:"18px",
+      background:"rgba(25, 55, 75, .92)",color:"#fff",fontSize:"13px",
+      fontWeight:"700",boxShadow:"0 4px 16px rgba(0,0,0,.18)"
+    });
+    document.body.appendChild(indicador);
   }
-
-
-  indicador.textContent =
-    "Actualizando...";
-
-
-  indicador.style.display =
-    "block";
-
+  indicador.textContent = "Actualizando...";
+  indicador.style.display = "block";
 }
-
-
 
 function ocultarIndicadorActualizandoV4_() {
-
-  REFRESCANDO_POR_GESTO =
-    false;
-
-
-  const indicador =
-    document.getElementById(
-      "indicadorActualizandoV4"
-    );
-
-
-  if (
-    indicador
-  ) {
-
-    indicador.style.display =
-      "none";
-
-  }
-
+  REFRESCANDO_POR_GESTO = false;
+  const indicador = document.getElementById("indicadorActualizandoV4");
+  if (indicador) indicador.style.display = "none";
 }
 
+// ---------- El transporte de Apps Script sigue siendo POST + estado JSONP ----------
+function generarRequestId() {
+  if (window.crypto && window.crypto.randomUUID) {
+    return window.crypto.randomUUID().replace(/-/g, "");
+  }
+  return Date.now().toString(36) + Math.random().toString(36).substring(2) +
+    Math.random().toString(36).substring(2);
+}
 
-function ejecutarOperacion(
-  accion,
-  idAcceso
-) {
-
-  if (
-    operacionActual
-  ) {
-
+function ejecutarOperacion(accion, idAcceso, opciones) {
+  if (operacionActual) return false;
+  opciones = opciones || {};
+  operacionActual = generarRequestId();
+  ACCION_ACTUAL = accion;
+  contextoOperacionActual = {accion:accion, agregar:!!opciones.agregar, pagina:opciones.pagina || 1};
+  consultas = 0;
+  const form = document.getElementById("formOperacion");
+  form.action = URL_BACKEND;
+  document.getElementById("campoAccion").value = accion;
+  document.getElementById("campoRequestId").value = operacionActual;
+  document.getElementById("campoToken").value = TOKEN;
+  document.getElementById("campoIdAcceso").value = idAcceso || "";
+  document.getElementById("campoCategoria").value = opciones.categoria || "TODAS";
+  document.getElementById("campoDesde").value = opciones.desde || "";
+  document.getElementById("campoHasta").value = opciones.hasta || "";
+  document.getElementById("campoPagina").value = String(opciones.pagina || 1);
+  if (accion === "notificacionesBuscar") activarCargaFiltro_(true);
+  try {
+    form.submit();
+  } catch (error) {
+    terminarOperacionConError_("No se pudo enviar la consulta.");
     return false;
-
   }
-
-
-  ACCION_ACTUAL =
-    accion;
-
-
-  operacionActual =
-    generarRequestId();
-
-
-  consultas =
-    0;
-
-
-  document
-    .getElementById(
-      "formOperacion"
-    )
-    .action =
-      URL_BACKEND;
-
-
-  document
-    .getElementById(
-      "campoAccion"
-    )
-    .value =
-      accion;
-
-
-  document
-    .getElementById(
-      "campoRequestId"
-    )
-    .value =
-      operacionActual;
-
-
-  document
-    .getElementById(
-      "campoToken"
-    )
-    .value =
-      TOKEN;
-
-
-  document
-    .getElementById(
-      "campoIdAcceso"
-    )
-    .value =
-      idAcceso || "";
-
-
-  document
-    .getElementById(
-      "formOperacion"
-    )
-    .submit();
-
-
-  setTimeout(
-    consultarEstado,
-    500
-  );
-
-
+  setTimeout(consultarEstado, 500);
   return true;
-
 }
 
+function limpiarEstadoOperacion_() {
+  operacionActual = "";
+  ACCION_ACTUAL = "";
+  contextoOperacionActual = null;
+  activarCargaFiltro_(false);
+  ocultarIndicadorActualizandoV4_();
+}
 
+function terminarOperacionConError_(texto) {
+  const accion = ACCION_ACTUAL;
+  const contexto = contextoOperacionActual;
+  limpiarEstadoOperacion_();
+  if (accion === "notificacionFotoPlacas") {
+    mostrarErrorFotoPlacas(texto);
+  } else if (accion === "notificacionesVersion" && CACHE_ACTUAL) {
+    // Fallo temporal: no se borra la bandeja que ya se podía ver.
+  } else if (contexto && contexto.agregar) {
+    filtroActual.pagina = Math.max(1, contexto.pagina - 1);
+    document.getElementById("resumenFiltros").textContent = texto;
+    document.getElementById("btnCargarMas").classList.add("visible");
+  } else if (accion === "notificacionesListar" && CACHE_ACTUAL) {
+    document.getElementById("resumenFiltros").textContent = "No se pudo actualizar; se muestran los avisos guardados.";
+  } else {
+    mostrarError(texto);
+  }
+}
 
 function consultarEstado() {
-
-  if (
-    !operacionActual
-  ) {
-
+  if (!operacionActual) return;
+  const requestId = operacionActual;
+  consultas += 1;
+  if (consultas > MAX_CONSULTAS) {
+    terminarOperacionConError_("El servidor está tardando. Intenta nuevamente.");
     return;
-
   }
-
-
-  consultas++;
-
-
-  if (
-    consultas >
-      MAX_CONSULTAS
-  ) {
-
-    if (
-      ACCION_ACTUAL ===
-        "notificacionFotoPlacas"
-    ) {
-
-      mostrarErrorFotoPlacas(
-        "El servidor está tardando. Intenta nuevamente."
-      );
-
-    }
-    else {
-
-      mostrarError(
-        "El servidor está tardando. Intenta nuevamente."
-      );
-
-    }
-
-
-    operacionActual =
-      "";
-
-
-    ocultarIndicadorActualizandoV4_();
-
-    return;
-
+  const callback = "cbNotificaciones_" + Date.now() + "_" + Math.floor(Math.random()*100000);
+  const script = document.createElement("script");
+  let resuelto = false;
+  let watchdog = null;
+  function liberar() {
+    if (resuelto) return;
+    resuelto = true;
+    if (watchdog !== null) clearTimeout(watchdog);
+    try { delete window[callback]; } catch (e) { window[callback] = undefined; }
+    try { script.remove(); } catch (e) {}
   }
-
-
-  const callback =
-    "cbNotificaciones_" +
-    Date.now() +
-    "_" +
-    Math.floor(
-      Math.random() *
-      100000
-    );
-
-
-  window[
-    callback
-  ] =
-    function(resultado) {
-
-      try {
-
-        delete window[
-          callback
-        ];
-
-      }
-      catch (error) {}
-
-
-      if (
-        !resultado ||
-        !resultado.ok
-      ) {
-
-        if (
-          ACCION_ACTUAL ===
-            "notificacionFotoPlacas"
-        ) {
-
-          mostrarErrorFotoPlacas(
-            resultado &&
-            resultado.mensaje
-              ? resultado.mensaje
-              : "No fue posible cargar."
-          );
-
-        }
-        else {
-
-          mostrarError(
-            resultado &&
-            resultado.mensaje
-              ? resultado.mensaje
-              : "No fue posible cargar."
-          );
-
-        }
-
-
-        operacionActual =
-          "";
-
-        return;
-
-      }
-
-
-      const datos =
-        resultado.datos || {};
-
-
-      if (
-        datos.estado ===
-          "PENDIENTE"
-      ) {
-
-        setTimeout(
-          consultarEstado,
-          500
-        );
-
-        return;
-
-      }
-
-
-      if (
-        datos.estado !==
-          "LISTO"
-      ) {
-
-        if (
-          ACCION_ACTUAL ===
-            "notificacionFotoPlacas"
-        ) {
-
-          mostrarErrorFotoPlacas(
-            "No fue posible recuperar la fotografía."
-          );
-
-        }
-        else {
-
-          mostrarError(
-            "No fue posible recuperar las notificaciones."
-          );
-
-        }
-
-
-        operacionActual =
-          "";
-
-        return;
-
-      }
-
-
-      operacionActual =
-        "";
-
-
-      procesarResultado(
-        datos.resultado
-      );
-
-    };
-
-
-  const script =
-    document.createElement(
-      "script"
-    );
-
-
-  script.src =
-    URL_BACKEND +
-    "?api=operacionEstado" +
-    "&requestId=" +
-    encodeURIComponent(
-      operacionActual
-    ) +
-    "&callback=" +
-    encodeURIComponent(
-      callback
-    ) +
-    "&t=" +
-    Date.now();
-
-
-  script.onerror =
-    function() {
-
-      try {
-
-        script.remove();
-
-      }
-      catch (error) {}
-
-
-      setTimeout(
-        consultarEstado,
-        700
-      );
-
-    };
-
-
-  script.onload =
-    function() {
-
-      try {
-
-        script.remove();
-
-      }
-      catch (error) {}
-
-    };
-
-
-    /*
-     * WATCHDOG DE CONSULTA DE ESTADO
-     * Solo recupera una consulta JSONP colgada.
-     * NO reenvía el POST y NO cambia el requestId.
-     */
-    const timeoutConsultaEstadoV3 =
-      setTimeout(
-        function() {
-
-          if (
-            script &&
-            script.isConnected &&
-            typeof script.onerror ===
-              "function"
-          ) {
-
-            script.onerror();
-
-          }
-
-        },
-        8000
-      );
-
-
-    script.addEventListener(
-      "load",
-      function() {
-
-        clearTimeout(
-          timeoutConsultaEstadoV3
-        );
-
-      },
-      {
-        once:
-          true
-      }
-    );
-
-
-document.body
-    .appendChild(
-      script
-    );
-
-}
-
-
-
-function procesarResultado(
-  resultado
-) {
-
-  if (
-    !resultado ||
-    !resultado.ok
-  ) {
-
-    ocultarIndicadorActualizandoV4_();
-
-
-    if (
-      ACCION_ACTUAL ===
-        "notificacionFotoPlacas"
-    ) {
-
-      mostrarErrorFotoPlacas(
-        resultado &&
-        resultado.mensaje
-          ? resultado.mensaje
-          : "No fue posible cargar la fotografía de placas."
-      );
-
+  function reintentar() {
+    liberar();
+    if (operacionActual === requestId) setTimeout(consultarEstado, 700);
+  }
+  window[callback] = function(resultado) {
+    liberar();
+    if (operacionActual !== requestId) return;
+    if (!resultado || !resultado.ok) {
+      terminarOperacionConError_(resultado && resultado.mensaje ? resultado.mensaje : "No fue posible consultar el servidor.");
       return;
-
     }
-
-
-    /*
-     * Si ya teníamos bandeja en pantalla, un fallo
-     * temporal al comprobar versión no la borra.
-     */
-    if (
-      CACHE_ACTUAL
-    ) {
-
+    const datos = resultado.datos || {};
+    if (datos.estado === "PENDIENTE") {
+      setTimeout(consultarEstado, 500);
       return;
-
     }
-
-
-    mostrarError(
-      resultado &&
-      resultado.mensaje
-        ? resultado.mensaje
-        : "No fue posible cargar tus notificaciones."
-    );
-
-    return;
-
-  }
-
-
-  if (
-    ACCION_ACTUAL ===
-      "notificacionFotoPlacas"
-  ) {
-
-    pintarFotoPlacas(
-      resultado.datos || {}
-    );
-
-    return;
-
-  }
-
-
-  /*
-   * COMPROBACIÓN LIGERA:
-   * solo compara la versión. Si no cambió, no se
-   * vuelve a descargar toda la bandeja.
-   */
-  if (
-    ACCION_ACTUAL ===
-      "notificacionesVersion"
-  ) {
-
-    const versionServidor =
-      resultado.datos
-        ? String(
-            resultado.datos.version ||
-            ""
-          )
-        : "";
-
-
-    const versionLocal =
-      CACHE_ACTUAL
-        ? String(
-            CACHE_ACTUAL.version ||
-            ""
-          )
-        : "";
-
-
-    if (
-      versionServidor ===
-        versionLocal
-    ) {
-
-      ocultarIndicadorActualizandoV4_();
-
+    if (datos.estado !== "LISTO") {
+      terminarOperacionConError_("No fue posible recuperar la operación.");
       return;
-
     }
-
-
-    /*
-     * Hay algo nuevo: ahora sí pedimos la lista completa.
-     */
-    setTimeout(
-      function() {
-
-        cargarNotificaciones(
-          true
-        );
-
-      },
-      50
-    );
-
-    return;
-
-  }
-
-
-  const notificaciones =
-    resultado.datos &&
-    resultado.datos.notificaciones
-      ? resultado.datos.notificaciones
-      : [];
-
-
-  const version =
-    resultado.datos
-      ? resultado.datos.version
-      : "";
-
-
-  guardarCacheNotificacionesV4_(
-    notificaciones,
-    version
-  );
-
-
-  pintarNotificaciones(
-    notificaciones
-  );
-
-
-  ocultarIndicadorActualizandoV4_();
-
+    const accion = ACCION_ACTUAL;
+    const contexto = contextoOperacionActual;
+    // El contexto queda asociado a la misma consulta, no a otra posterior.
+    limpiarEstadoOperacion_();
+    procesarResultado(datos.resultado, accion, contexto);
+  };
+  script.src = URL_BACKEND + "?api=operacionEstado" +
+    "&requestId=" + encodeURIComponent(requestId) +
+    "&callback=" + encodeURIComponent(callback) +
+    "&t=" + Date.now();
+  script.onerror = reintentar;
+  // Si el script carga pero la respuesta no llama al callback, se limpia.
+  watchdog = setTimeout(function() {
+    if (!resuelto) reintentar();
+  }, 8000);
+  document.body.appendChild(script);
 }
 
-
-function pintarNotificaciones(
-  notificaciones
-) {
-
-  const lista =
-    document.getElementById(
-      "lista"
-    );
-
-
-  lista.innerHTML =
-    "";
-
-
-  if (
-    !notificaciones.length
-  ) {
-
-    lista.innerHTML =
-      '<div class="estado">' +
-        '<div class="icono">🔔</div>' +
-        'Todavía no tienes notificaciones.' +
-      '</div>';
-
-    return;
-
-  }
-
-
-  notificaciones.forEach(
-    function(item) {
-
-      const tipo =
-        String(
-          item.tipo || ""
-        )
-        .toUpperCase();
-
-
-      let clase =
-        "";
-
-
-      if (
-        tipo ===
-          "INGRESO"
-      ) {
-
-        clase =
-          " ingreso";
-
-      }
-      else if (
-        tipo ===
-          "SALIDA"
-      ) {
-
-        clase =
-          " salida";
-
-      }
-      else {
-
-        clase =
-          " aviso";
-
-      }
-
-
-      const tarjeta =
-        document.createElement(
-          "div"
-        );
-
-
-      tarjeta.className =
-        "notificacion" +
-        clase;
-
-
-      const titulo =
-        document.createElement(
-          "div"
-        );
-
-
-      titulo.className =
-        "titulo";
-
-
-      titulo.textContent =
-        item.titulo ||
-        "Arcos del Poniente";
-
-
-      const mensaje =
-        document.createElement(
-          "div"
-        );
-
-
-      mensaje.className =
-        "mensaje";
-
-
-      mensaje.textContent =
-        item.mensaje ||
-        "";
-
-
-      const fecha =
-        document.createElement(
-          "div"
-        );
-
-
-      fecha.className =
-        "fecha";
-
-
-      fecha.textContent =
-        item.fechaTexto ||
-        "";
-
-
-      tarjeta.appendChild(
-        titulo
-      );
-
-
-      tarjeta.appendChild(
-        mensaje
-      );
-
-
-      tarjeta.appendChild(
-        fecha
-      );
-
-
-      if (
-        tipo === "INGRESO" &&
-        item.idAcceso
-      ) {
-
-        tarjeta.classList.add(
-          "con-foto"
-        );
-
-
-        const verFoto =
-          document.createElement(
-            "div"
-          );
-
-
-        verFoto.className =
-          "ver-foto";
-
-
-        verFoto.textContent =
-          "📷 Ver foto de placas";
-
-
-        tarjeta.appendChild(
-          verFoto
-        );
-
-
-        tarjeta.setAttribute(
-          "role",
-          "button"
-        );
-
-
-        tarjeta.tabIndex =
-          0;
-
-
-        tarjeta.addEventListener(
-          "click",
-          function() {
-
-            abrirFotoPlacasNotificacion(
-              item.idAcceso
-            );
-
-          }
-        );
-
-
-        tarjeta.addEventListener(
-          "keydown",
-          function(evento) {
-
-            if (
-              evento.key === "Enter" ||
-              evento.key === " "
-            ) {
-
-              evento.preventDefault();
-
-
-              abrirFotoPlacasNotificacion(
-                item.idAcceso
-              );
-
-            }
-
-          }
-        );
-
-      }
-
-
-      lista.appendChild(
-        tarjeta
-      );
-
+function procesarResultado(resultado, accion, contexto) {
+  if (!resultado || !resultado.ok) {
+    const texto = resultado && resultado.mensaje ? resultado.mensaje : "No fue posible cargar las notificaciones.";
+    if (accion === "notificacionFotoPlacas") {
+      mostrarErrorFotoPlacas(texto);
+    } else if (accion === "notificacionesVersion" && CACHE_ACTUAL) {
+      // La copia local es válida para visualizar mientras no hay conexión.
+    } else if (contexto && contexto.agregar) {
+      filtroActual.pagina = Math.max(1, contexto.pagina - 1);
+      document.getElementById("resumenFiltros").textContent = texto;
+      document.getElementById("btnCargarMas").classList.add("visible");
+    } else if (accion === "notificacionesListar" && CACHE_ACTUAL) {
+      document.getElementById("resumenFiltros").textContent = "No se pudo actualizar; se muestran avisos guardados.";
+    } else {
+      mostrarError(texto);
     }
-  );
-
-}
-
-
-
-function abrirFotoPlacasNotificacion(
-  idAcceso
-) {
-
-  idAcceso =
-    String(
-      idAcceso || ""
-    )
-    .trim();
-
-
-  if (
-    !idAcceso
-  ) {
-
     return;
-
   }
-
-
-  const modal =
-    document.getElementById(
-      "modalFotoPlacas"
-    );
-
-
-  const estado =
-    document.getElementById(
-      "modalFotoEstado"
-    );
-
-
-  const imagen =
-    document.getElementById(
-      "modalFotoImagen"
-    );
-
-
-  const placas =
-    document.getElementById(
-      "modalPlacasTexto"
-    );
-
-
-  placas.textContent =
-    "";
-
-
-  imagen.style.display =
-    "none";
-
-
-  imagen.removeAttribute(
-    "src"
-  );
-
-
-  estado.textContent =
-    "Cargando fotografía...";
-
-
-  estado.style.display =
-    "block";
-
-
-  modal.style.display =
-    "flex";
-
-
-  if (
-    !ejecutarOperacion(
-      "notificacionFotoPlacas",
-      idAcceso
-    )
-  ) {
-
-    estado.textContent =
-      "Espera un momento e intenta nuevamente.";
-
-  }
-
-}
-
-
-
-function pintarFotoPlacas(
-  datos
-) {
-
-  datos =
-    datos || {};
-
-
-  const estado =
-    document.getElementById(
-      "modalFotoEstado"
-    );
-
-
-  const imagen =
-    document.getElementById(
-      "modalFotoImagen"
-    );
-
-
-  const placas =
-    document.getElementById(
-      "modalPlacasTexto"
-    );
-
-
-  placas.textContent =
-    datos.placas
-      ? "Placas: " +
-        datos.placas
-      : "";
-
-
-  if (
-    !datos.fotoPlacas
-  ) {
-
-    imagen.style.display =
-      "none";
-
-
-    imagen.removeAttribute(
-      "src"
-    );
-
-
-    estado.textContent =
-      "Este acceso no cuenta con fotografía de placas.";
-
-
-    estado.style.display =
-      "block";
-
+  if (accion === "notificacionFotoPlacas") {
+    pintarFotoPlacas(resultado.datos || {});
     return;
-
   }
-
-
-  estado.textContent =
-    "Cargando fotografía...";
-
-
-  estado.style.display =
-    "block";
-
-
-  imagen.onload =
-    function() {
-
-      estado.style.display =
-        "none";
-
-
-      imagen.style.display =
-        "block";
-
-    };
-
-
-  imagen.onerror =
-    function() {
-
-      imagen.style.display =
-        "none";
-
-
-      estado.textContent =
-        "No fue posible mostrar la fotografía.";
-
-
-      estado.style.display =
-        "block";
-
-    };
-
-
-  imagen.src =
-    datos.fotoPlacas;
-
+  if (accion === "notificacionesVersion") {
+    const versionServidor = resultado.datos ? String(resultado.datos.version || "") : "";
+    const versionLocal = CACHE_ACTUAL ? String(CACHE_ACTUAL.version || "") : "";
+    if (versionServidor !== versionLocal) {
+      // Cambió la bandeja: ahora sí traemos las 50 actualizadas.
+      setTimeout(function() {
+        if (!operacionActual && filtroActual.categoria === "TODAS" && !filtroActual.desde && !filtroActual.hasta) {
+          cargarNotificaciones(true);
+        }
+      }, 50);
+    }
+    return;
+  }
+  const datos = resultado.datos || {};
+  const notificaciones = Array.isArray(datos.notificaciones) ? datos.notificaciones : [];
+  if (accion === "notificacionesListar") {
+    guardarCacheNotificacionesV4_(notificaciones, datos.version);
+    pintarNotificaciones(notificaciones);
+    document.getElementById("subtituloNotificaciones").textContent = "Tus 50 avisos más recientes";
+    document.getElementById("resumenFiltros").textContent = "";
+    document.getElementById("btnCargarMas").classList.remove("visible");
+    hayMasResultados = false;
+    return;
+  }
+  if (accion === "notificacionesBuscar") {
+    const agregar = !!(contexto && contexto.agregar);
+    pintarNotificaciones(notificaciones, agregar);
+    if (agregar) resultadosAcumulados += notificaciones.length;
+    else resultadosAcumulados = notificaciones.length;
+    hayMasResultados = datos.hayMas === true;
+    document.getElementById("btnCargarMas").classList.toggle("visible", hayMasResultados);
+    document.getElementById("resumenFiltros").textContent =
+      "Resultados mostrados: " + resultadosAcumulados + (hayMasResultados ? " · Hay más avisos" : "");
+  }
 }
 
-
-
-function mostrarErrorFotoPlacas(
-  texto
-) {
-
-  const imagen =
-    document.getElementById(
-      "modalFotoImagen"
-    );
-
-
-  const estado =
-    document.getElementById(
-      "modalFotoEstado"
-    );
-
-
-  imagen.style.display =
-    "none";
-
-
-  imagen.removeAttribute(
-    "src"
-  );
-
-
-  estado.textContent =
-    texto ||
-    "No fue posible cargar la fotografía de placas.";
-
-
-  estado.style.display =
-    "block";
-
+// ---------- Tarjetas V4. Se conserva el acceso a fotos de placas. ----------
+function pintarNotificaciones(notificaciones, agregar) {
+  const lista = document.getElementById("lista");
+  if (!agregar) lista.innerHTML = "";
+  if (!Array.isArray(notificaciones) || !notificaciones.length) {
+    if (!agregar) {
+      lista.innerHTML = '<div class="estado"><div class="icono">🔔</div>No hay notificaciones para esta selección.</div>';
+    }
+    return;
+  }
+  const fragmento = document.createDocumentFragment();
+  notificaciones.forEach(function(item) {
+    const tipo = String(item.tipo || "").toUpperCase();
+    let clase = " aviso";
+    if (tipo === "INGRESO") clase = " ingreso";
+    else if (tipo === "SALIDA") clase = " salida";
+    const tarjeta = document.createElement("div");
+    tarjeta.className = "notificacion" + clase;
+    const titulo = document.createElement("div");
+    titulo.className = "titulo";
+    titulo.textContent = item.titulo || "Arcos del Poniente";
+    const mensaje = document.createElement("div");
+    mensaje.className = "mensaje";
+    mensaje.textContent = item.mensaje || "";
+    const fecha = document.createElement("div");
+    fecha.className = "fecha";
+    fecha.textContent = item.fechaTexto || "";
+    tarjeta.appendChild(titulo);
+    tarjeta.appendChild(mensaje);
+    tarjeta.appendChild(fecha);
+    if (tipo === "INGRESO" && item.idAcceso) {
+      tarjeta.classList.add("con-foto");
+      const verFoto = document.createElement("div");
+      verFoto.className = "ver-foto";
+      verFoto.textContent = "📷 Ver foto de placas";
+      tarjeta.appendChild(verFoto);
+      tarjeta.setAttribute("role", "button");
+      tarjeta.tabIndex = 0;
+      tarjeta.addEventListener("click", function() {
+        abrirFotoPlacasNotificacion(item.idAcceso);
+      });
+      tarjeta.addEventListener("keydown", function(evento) {
+        if (evento.key === "Enter" || evento.key === " ") {
+          evento.preventDefault();
+          abrirFotoPlacasNotificacion(item.idAcceso);
+        }
+      });
+    }
+    fragmento.appendChild(tarjeta);
+  });
+  lista.appendChild(fragmento);
 }
 
+function abrirFotoPlacasNotificacion(idAcceso) {
+  idAcceso = String(idAcceso || "").trim();
+  if (!idAcceso) return;
+  const modal = document.getElementById("modalFotoPlacas");
+  const estado = document.getElementById("modalFotoEstado");
+  const imagen = document.getElementById("modalFotoImagen");
+  const placas = document.getElementById("modalPlacasTexto");
+  placas.textContent = "";
+  imagen.style.display = "none";
+  imagen.removeAttribute("src");
+  estado.textContent = "Cargando fotografía...";
+  estado.style.display = "block";
+  modal.style.display = "flex";
+  if (!ejecutarOperacion("notificacionFotoPlacas", idAcceso)) {
+    estado.textContent = "Espera un momento e intenta nuevamente.";
+  }
+}
 
+function pintarFotoPlacas(datos) {
+  datos = datos || {};
+  const estado = document.getElementById("modalFotoEstado");
+  const imagen = document.getElementById("modalFotoImagen");
+  const placas = document.getElementById("modalPlacasTexto");
+  placas.textContent = datos.placas ? "Placas: " + datos.placas : "";
+  if (!datos.fotoPlacas) {
+    imagen.style.display = "none";
+    imagen.removeAttribute("src");
+    estado.textContent = "Este acceso no cuenta con fotografía de placas.";
+    estado.style.display = "block";
+    return;
+  }
+  estado.textContent = "Cargando fotografía...";
+  estado.style.display = "block";
+  imagen.onload = function() {
+    estado.style.display = "none";
+    imagen.style.display = "block";
+  };
+  imagen.onerror = function() {
+    imagen.style.display = "none";
+    estado.textContent = "No fue posible mostrar la fotografía.";
+    estado.style.display = "block";
+  };
+  imagen.src = datos.fotoPlacas;
+}
+
+function mostrarErrorFotoPlacas(texto) {
+  const imagen = document.getElementById("modalFotoImagen");
+  const estado = document.getElementById("modalFotoEstado");
+  imagen.style.display = "none";
+  imagen.removeAttribute("src");
+  estado.textContent = texto || "No fue posible cargar la fotografía de placas.";
+  estado.style.display = "block";
+}
 
 function cerrarModalFotoPlacas() {
-
-  document
-    .getElementById(
-      "modalFotoPlacas"
-    )
-    .style.display =
-      "none";
-
+  document.getElementById("modalFotoPlacas").style.display = "none";
+  const imagen = document.getElementById("modalFotoImagen");
+  imagen.removeAttribute("src");
 }
 
-
-
-function cerrarModalFotoPlacasDesdeFondo(
-  evento
-) {
-
-  if (
-    evento.target ===
-      document.getElementById(
-        "modalFotoPlacas"
-      )
-  ) {
-
-    cerrarModalFotoPlacas();
-
-  }
-
+function cerrarModalFotoPlacasDesdeFondo(evento) {
+  if (evento.target === document.getElementById("modalFotoPlacas")) cerrarModalFotoPlacas();
 }
 
-
-
-function mostrarError(
-  texto
-) {
-
-  document
-    .getElementById(
-      "lista"
-    )
-    .innerHTML =
-      '<div class="estado error">' +
-        escapar(
-          texto
-        ) +
-      '</div>';
-
+function mostrarError(texto) {
+  const lista = document.getElementById("lista");
+  lista.innerHTML = "";
+  const error = document.createElement("div");
+  error.className = "estado error";
+  error.textContent = texto;
+  lista.appendChild(error);
 }
 
-
-
-function generarRequestId() {
-
-  if (
-    window.crypto &&
-    window.crypto.randomUUID
-  ) {
-
-    return window.crypto
-      .randomUUID()
-      .replace(
-        /-/g,
-        ""
-      );
-
-  }
-
-
-  return (
-    Date.now()
-      .toString(
-        36
-      ) +
-    Math.random()
-      .toString(
-        36
-      )
-      .substring(
-        2
-      ) +
-    Math.random()
-      .toString(
-        36
-      )
-      .substring(
-        2
-      )
-  );
-
+function escapar(valor) {
+  return String(valor == null ? "" : valor)
+    .replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;")
+    .replace(/"/g, "&quot;").replace(/'/g, "&#039;");
 }
-
-
-
-function escapar(
-  valor
-) {
-
-  return String(
-    valor == null
-      ? ""
-      : valor
-  )
-  .replace(
-    /&/g,
-    "&amp;"
-  )
-  .replace(
-    /</g,
-    "&lt;"
-  )
-  .replace(
-    />/g,
-    "&gt;"
-  )
-  .replace(
-    /"/g,
-    "&quot;"
-  )
-  .replace(
-    /'/g,
-    "&#039;"
-  );
-
-}
-
-
-
 
 function volverMenuConRefrescoV3() {
-
-  window.location.replace(
-    "menu.html?refrescar=1&t=" +
-    Date.now()
-  );
-
+  window.location.replace("menu.html?refrescar=1&t=" + Date.now());
 }
 
 </script>
