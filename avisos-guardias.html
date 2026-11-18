@@ -5,7 +5,38 @@
   <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
   <title>Avisos de Guardias</title>
   <style>
-    *{box-sizing:border-box}body{margin:0;font-family:Arial,Helvetica,sans-serif;background:#f4f7fb;color:#204d5d}.pagina{min-height:100vh;padding:16px 14px 30px}.contenedor{width:100%;max-width:540px;margin:0 auto}.encabezado{display:flex;align-items:center;gap:12px;margin-bottom:18px}.volver{width:54px;height:54px;border:none;border-radius:16px;background:#fff;color:#204d5d;font-size:27px;font-weight:bold;box-shadow:0 5px 16px rgba(20,55,95,.09)}.titulo{margin:0;font-size:24px;font-weight:800}.subtitulo{margin-top:4px;font-size:13px;color:#718198}.info{background:#fff;border-radius:20px;padding:15px 16px;margin-bottom:18px;box-shadow:0 5px 18px rgba(20,55,95,.08)}.info strong{display:block;margin-bottom:5px}.info span{font-size:13px;color:#718198;line-height:1.45}.lista{display:grid;gap:14px}.aviso{width:100%;min-height:92px;border:none;border-radius:22px;padding:18px;text-align:left;background:#fff;color:#204d5d;box-shadow:0 5px 18px rgba(20,55,95,.09);display:flex;align-items:center;gap:15px}.icono{width:58px;height:58px;border-radius:18px;background:#edf3f6;display:flex;align-items:center;justify-content:center;font-size:30px}.aviso-textos{flex:1}.aviso-titulo{font-size:18px;font-weight:800;margin-bottom:4px}.aviso-descripcion{font-size:13px;color:#718198;line-height:1.4}.flecha{font-size:24px;color:#9aa8b5}.nota{margin-top:18px;padding:13px 14px;border-radius:16px;background:#fff8e7;color:#8a6819;font-size:12px;line-height:1.45}.modal-fondo{display:none;position:fixed;inset:0;background:rgba(8,18,30,.74);align-items:center;justify-content:center;padding:18px}.modal{width:100%;max-width:420px;background:#fff;border-radius:24px;padding:22px}.modal-icono{width:72px;height:72px;margin:0 auto 14px;border-radius:22px;background:#edf3f6;display:flex;align-items:center;justify-content:center;font-size:36px}.modal h2,.modal p{text-align:center}.modal p{color:#718198;line-height:1.5}.botones{display:grid;gap:10px;margin-top:20px}.botones button{min-height:56px;border:none;border-radius:17px;font-size:16px;font-weight:800}.confirmar{background:#204d5d;color:#fff}.cancelar{background:#edf3f6;color:#204d5d}.mensaje{display:none;position:fixed;left:16px;right:16px;bottom:22px;max-width:500px;margin:0 auto;padding:15px;border-radius:15px;text-align:center;font-size:14px;font-weight:800;background:#e9f7ee;color:#267245}
+    *{box-sizing:border-box}
+    body{margin:0;font-family:Arial,Helvetica,sans-serif;background:#f4f7fb;color:#204d5d}
+    .pagina{min-height:100vh;padding:16px 14px 30px}
+    .contenedor{width:100%;max-width:540px;margin:0 auto}
+    .encabezado{display:flex;align-items:center;gap:12px;margin-bottom:18px}
+    .volver{width:54px;height:54px;border:none;border-radius:16px;background:#fff;color:#204d5d;font-size:27px;font-weight:bold;box-shadow:0 5px 16px rgba(20,55,95,.09)}
+    .titulo{margin:0;font-size:24px;font-weight:800}
+    .subtitulo{margin-top:4px;font-size:13px;color:#718198}
+    .info{background:#fff;border-radius:20px;padding:15px 16px;margin-bottom:18px;box-shadow:0 5px 18px rgba(20,55,95,.08)}
+    .info strong{display:block;margin-bottom:5px}
+    .info span{font-size:13px;color:#718198;line-height:1.45}
+    .lista{display:grid;gap:14px}
+    .aviso{width:100%;min-height:92px;border:none;border-radius:22px;padding:18px;text-align:left;background:#fff;color:#204d5d;box-shadow:0 5px 18px rgba(20,55,95,.09);display:flex;align-items:center;gap:15px}
+    .icono{width:58px;height:58px;border-radius:18px;background:#edf3f6;display:flex;align-items:center;justify-content:center;font-size:30px}
+    .aviso-textos{flex:1}.aviso-titulo{font-size:18px;font-weight:800;margin-bottom:4px}
+    .aviso-descripcion{font-size:13px;color:#718198;line-height:1.4}
+    .flecha{font-size:24px;color:#9aa8b5}
+    .nota{margin-top:18px;padding:13px 14px;border-radius:16px;background:#fff8e7;color:#8a6819;font-size:12px;line-height:1.45}
+    .modal-fondo{display:none;position:fixed;inset:0;z-index:6000;background:rgba(8,18,30,.74);align-items:center;justify-content:center;padding:18px;overflow-y:auto}
+    .modal{width:100%;max-width:420px;background:#fff;border-radius:24px;padding:22px;max-height:calc(100vh - 36px);overflow-y:auto}
+    .modal-icono{width:72px;height:72px;margin:0 auto 14px;border-radius:22px;background:#edf3f6;display:flex;align-items:center;justify-content:center;font-size:36px}
+    .modal h2,.modal p{text-align:center}.modal p{color:#718198;line-height:1.5}
+    /* Solo aparece al seleccionar RECORRIDO. */
+    .campo-guardia{display:none;margin-top:16px}
+    .campo-guardia label{display:block;margin-bottom:8px;font-size:15px;font-weight:800}
+    .campo-guardia input{width:100%;min-height:58px;padding:12px 14px;border:2px solid #dce5ec;border-radius:15px;background:#fff;color:#204d5d;font-size:17px;outline:none}
+    .campo-guardia input:focus{border-color:#204d5d}
+    .campo-guardia .ayuda{margin:7px 2px 0;color:#718198;font-size:12px;line-height:1.4}
+    .botones{display:grid;gap:10px;margin-top:20px}
+    .botones button{min-height:56px;border:none;border-radius:17px;font-size:16px;font-weight:800}
+    .confirmar{background:#204d5d;color:#fff}.cancelar{background:#edf3f6;color:#204d5d}
+    .mensaje{display:none;position:fixed;left:16px;right:16px;bottom:22px;z-index:7000;max-width:500px;margin:0 auto;padding:15px;border-radius:15px;text-align:center;font-size:14px;font-weight:800;background:#e9f7ee;color:#267245}
   </style>
 </head>
 <body>
@@ -18,7 +49,24 @@
   </div>
   <div class="nota">Los avisos se envían a todos los residentes con notificaciones activas. Confirma únicamente cuando el evento esté ocurriendo.</div>
 </div></div>
-<div id="modal" class="modal-fondo"><div class="modal"><div id="mIcono" class="modal-icono">🔔</div><h2 id="mTitulo">Confirmar aviso</h2><p id="mTexto"></p><div class="botones"><button class="confirmar" onclick="confirmarAviso()">CONFIRMAR</button><button class="cancelar" onclick="cerrarModal()">CANCELAR</button></div></div></div>
+
+<div id="modal" class="modal-fondo" role="dialog" aria-modal="true" aria-labelledby="mTitulo">
+  <div class="modal">
+    <div id="mIcono" class="modal-icono">🔔</div>
+    <h2 id="mTitulo">Confirmar aviso</h2>
+    <div id="campoGuardia" class="campo-guardia">
+      <label for="nombreGuardia">Nombre del guardia que realizará el recorrido</label>
+      <input id="nombreGuardia" type="text" maxlength="70" placeholder="Ej. Juan Pérez" autocomplete="off" autocapitalize="words" oninput="actualizarVistaPreviaRecorrido()">
+      <div class="ayuda">Obligatorio solo para RECORRIDO. Este nombre aparecerá en la notificación.</div>
+    </div>
+    <p id="mTexto"></p>
+    <div class="botones">
+      <button id="btnConfirmarAviso" type="button" class="confirmar" onclick="confirmarAviso()">CONFIRMAR</button>
+      <button type="button" class="cancelar" onclick="cerrarModal()">CANCELAR</button>
+    </div>
+  </div>
+</div>
+
 <div id="mensaje" class="mensaje"></div>
 <form id="formAvisosGuardias" method="post" action="https://script.google.com/macros/s/AKfycbz_3pO_96W-JNPCzXC7uPehAf9UbgUb1QiQsd9s5F1oiNwxvrS_FRiL0G07UVsxPZE4/exec" target="iframeAvisosGuardias" style="display:none;">
   <input type="hidden" id="avisoAccion" name="accion">
@@ -27,6 +75,7 @@
   <input type="hidden" id="avisoTipo" name="tipoAviso">
 </form>
 <iframe id="iframeAvisosGuardias" name="iframeAvisosGuardias" style="display:none;width:0;height:0;border:0;" title="Procesando aviso"></iframe>
+
 <script>
 const URL_BACKEND="https://script.google.com/macros/s/AKfycbz_3pO_96W-JNPCzXC7uPehAf9UbgUb1QiQsd9s5F1oiNwxvrS_FRiL0G07UVsxPZE4/exec";
 const CLAVE_LOCAL_GUARDIAS="claveGuardiasArcosV3";
@@ -44,9 +93,25 @@ const AVISOS={
   RECORRIDO:{
     icono:"🛡️",
     titulo:"RECORRIDO",
-    texto:"Se enviará a todos los residentes: “Se informa que el personal de seguridad se encuentra realizando un recorrido por el fraccionamiento.”"
+    texto:"Escribe el nombre del guardia para mostrar el mensaje que recibirán los residentes."
   }
 };
+
+function normalizarNombreGuardia(valor){
+  return String(valor||"").replace(/\s+/g," ").trim();
+}
+
+function mensajeRecorridoGuardia(nombre){
+  return "Se informa que "+nombre+" (personal de seguridad) se encuentra realizando un recorrido por el fraccionamiento.";
+}
+
+function actualizarVistaPreviaRecorrido(){
+  if(avisoSeleccionado!=="RECORRIDO")return;
+  const nombre=normalizarNombreGuardia(document.getElementById("nombreGuardia").value);
+  document.getElementById("mTexto").textContent=nombre
+    ? "Se enviará a todos los residentes: “"+mensajeRecorridoGuardia(nombre)+"”"
+    : AVISOS.RECORRIDO.texto;
+}
 
 function prepararAviso(tipo){
   if(avisoEnviando)return;
@@ -56,7 +121,12 @@ function prepararAviso(tipo){
   document.getElementById("mIcono").textContent=a.icono;
   document.getElementById("mTitulo").textContent="Enviar aviso: "+a.titulo;
   document.getElementById("mTexto").textContent=a.texto;
+  const campo=document.getElementById("campoGuardia");
+  const input=document.getElementById("nombreGuardia");
+  input.value="";
+  campo.style.display=tipo==="RECORRIDO"?"block":"none";
   document.getElementById("modal").style.display="flex";
+  if(tipo==="RECORRIDO")setTimeout(()=>input.focus(),120);
 }
 
 function cerrarModal(){
@@ -67,11 +137,25 @@ function cerrarModal(){
 function confirmarAviso(){
   if(!avisoSeleccionado||avisoEnviando)return;
 
-  const tipoAviso=avisoSeleccionado;
+  const tipo=avisoSeleccionado;
+  let tipoAviso=tipo;
+
+  if(tipo==="RECORRIDO"){
+    const input=document.getElementById("nombreGuardia");
+    const nombre=normalizarNombreGuardia(input.value);
+    if(nombre.length<2||nombre.length>70||!/^[A-Za-zÁÉÍÓÚÜÑáéíóúüñ .'-]+$/.test(nombre)){
+      mostrarError("Escribe un nombre válido de 2 a 70 caracteres para el recorrido.");
+      input.focus();
+      return;
+    }
+    // Se utiliza el campo tipoAviso ya existente en Code.gs.
+    // Así NO hay que modificar Code.gs ni los demás módulos.
+    tipoAviso="RECORRIDO|"+encodeURIComponent(nombre);
+  }
+
   cerrarModal();
 
   const claveGuardias=localStorage.getItem(CLAVE_LOCAL_GUARDIAS)||"";
-
   if(!claveGuardias){
     mostrarError("Este dispositivo no está autorizado como guardia. Abre primero la app principal de guardias.");
     return;
@@ -89,7 +173,6 @@ function confirmarAviso(){
   document.getElementById("avisoTipo").value=tipoAviso;
 
   document.getElementById("formAvisosGuardias").submit();
-
   setTimeout(consultarResultado,700);
 }
 
@@ -97,7 +180,6 @@ function generarRequestId(){
   if(window.crypto&&typeof crypto.randomUUID==="function"){
     return crypto.randomUUID().replace(/-/g,"");
   }
-
   return Date.now().toString(36)+
     Math.random().toString(36).slice(2)+
     Math.random().toString(36).slice(2);
@@ -105,7 +187,6 @@ function generarRequestId(){
 
 function consultarResultado(){
   if(!operacionAvisoGuardias)return;
-
   operacionAvisoGuardias.intentos++;
 
   if(operacionAvisoGuardias.intentos>50){
@@ -116,10 +197,8 @@ function consultarResultado(){
   }
 
   const callback="cbAvisoGuardias_"+Date.now()+"_"+Math.floor(Math.random()*100000);
-
   window[callback]=function(resultado){
     try{delete window[callback]}catch(e){}
-
     const anterior=document.getElementById("consultaAvisoGuardias");
     if(anterior)anterior.remove();
 
@@ -131,7 +210,6 @@ function consultarResultado(){
     }
 
     const datos=resultado.datos||{};
-
     if(datos.estado==="PENDIENTE"){
       setTimeout(consultarResultado,700);
       return;
@@ -145,7 +223,6 @@ function consultarResultado(){
     }
 
     const envio=datos.resultado;
-
     avisoEnviando=false;
     operacionAvisoGuardias=null;
 
@@ -155,7 +232,6 @@ function consultarResultado(){
     }
 
     const detalle=envio.datos||{};
-
     mostrarMensaje(
       "✅ Aviso enviado correctamente a "+
       String(detalle.enviados||0)+
@@ -180,7 +256,6 @@ function consultarResultado(){
       setTimeout(consultarResultado,700);
     }
   };
-
   document.body.appendChild(script);
 }
 
