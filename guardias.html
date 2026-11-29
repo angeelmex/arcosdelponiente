@@ -562,6 +562,11 @@
       cursor: pointer;
     }
 
+    .btn-llamar-residente:disabled {
+      opacity: .55;
+      cursor: default;
+    }
+
     .btn-continuar-confirmacion {
       width: 100%;
       min-height: 60px;
@@ -859,7 +864,7 @@
   class="version-guardias"
   id="versionGuardias"
 >
-  v 2026.11.06-envio-sin-iframe-3
+  v 2026.11.29-confirmacion-nocturna-1
 </div>
 
 
@@ -1447,7 +1452,7 @@ const URL_BACKEND =
 
 
 const VERSION_GUARDIAS =
-  "2026.11.06-guardias-envio-sin-iframe-3";
+  "2026.11.29-guardias-confirmacion-nocturna-1";
 
 
 function asegurarVersionGuardias() {
@@ -2200,7 +2205,7 @@ const MILISEGUNDOS_CACHE_GUARDIAS_V3 =
   24 * 60 * 60 * 1000;
 
 const CACHE_GUARDIAS_CONTACTO_PREFIJO_V3 =
-  "arcos_guardias_contacto_v3_";
+  "arcos_guardias_contacto_nocturno_v3_";
 
 const MILISEGUNDOS_CACHE_CONTACTO_GUARDIAS_V3 =
   15 * 60 * 1000;
@@ -2210,6 +2215,25 @@ let solicitudNumerosGuardiasV3 =
 
 let solicitudContactoGuardiasV3 =
   0;
+
+let horarioContactoGuardiasV3 = null;
+let confirmacionNocturnaGuardiasV3 = false;
+let contactoGuardiasPendienteV3 = false;
+
+// La hora del dispositivo solo sirve para detectar un cambio de franja
+// e invalidar el caché. Apps Script determina la regla efectiva.
+function horarioNocturnoLocalGuardiasV3_() {
+  const hora = Number(new Intl.DateTimeFormat("en-GB", {
+    timeZone: "America/Monterrey", hour: "2-digit", hourCycle: "h23"
+  }).format(new Date()));
+  return hora >= 23 || hora < 5;
+}
+
+function reiniciarHorarioContactoGuardiasV3_() {
+  horarioContactoGuardiasV3 = null;
+  confirmacionNocturnaGuardiasV3 = false;
+  contactoGuardiasPendienteV3 = false;
+}
 
 
 document.addEventListener(
@@ -3348,6 +3372,9 @@ function pintarNumerosGuardiasV3_(
 
 function cargarNumeros() {
 
+  reiniciarHorarioContactoGuardiasV3_();
+  solicitudContactoGuardiasV3++;
+
   telefonoEntradaManual =
     "";
 
@@ -3684,8 +3711,9 @@ function guardarCacheContactoGuardiasV3_(
               true,
 
             requiereConfirmacionNip:
-              datos.requiereConfirmacionNip ===
-              true
+              datos.requiereConfirmacionNip === true,
+            horarioNocturno: datos.horarioNocturno === true,
+            confirmacionNocturna: datos.confirmacionNocturna === true
           }
         }
       )
@@ -3711,6 +3739,11 @@ function aplicarConfiguracionContactoGuardiasV3_(
   datos =
     datos || {};
 
+
+  horarioContactoGuardiasV3 = typeof datos.horarioNocturno === "boolean"
+    ? datos.horarioNocturno : null;
+  confirmacionNocturnaGuardiasV3 = datos.confirmacionNocturna === true;
+  contactoGuardiasPendienteV3 = false;
 
   telefonoLlamadaEntradaManual =
     limpiarTelefonoLlamadaGuardia(
@@ -3904,6 +3937,8 @@ function mostrarConfirmacionSegunConfiguracionV3_(
 
 function cancelarSeleccionDomicilioManual() {
 
+  reiniciarHorarioContactoGuardiasV3_();
+
   /*
    * Invalida cualquier respuesta de servidor que siga viajando.
    * Así una consulta atrasada no puede volver a abrir el modal.
@@ -3981,6 +4016,8 @@ function cancelarSeleccionDomicilioManual() {
 
 
 function cargarContactoEntradaManual() {
+
+  reiniciarHorarioContactoGuardiasV3_();
 
   telefonoEntradaManual =
     "";
@@ -4068,6 +4105,7 @@ function cargarContactoEntradaManual() {
 
   if (
     cache &&
+    cache.datos.horarioNocturno === horarioNocturnoLocalGuardiasV3_() &&
     Date.now() -
       Number(
         cache.fecha
@@ -4099,6 +4137,8 @@ function cargarContactoEntradaManual() {
 
   }
 
+
+  contactoGuardiasPendienteV3 = true;
 
   apiGuardias(
     "guardiasContacto",
@@ -4156,6 +4196,8 @@ function cargarContactoEntradaManual() {
 
       }
 
+
+      contactoGuardiasPendienteV3 = false;
 
       if (
         resultado &&
@@ -4234,6 +4276,8 @@ function cargarContactoEntradaManual() {
       }
 
 
+      reiniciarHorarioContactoGuardiasV3_();
+
       telefonoEntradaManual =
         "";
 
@@ -4285,6 +4329,8 @@ function mostrarModalConfirmacionTelefono() {
   llamadaConfirmacionIniciada =
     false;
 
+  document.getElementById("btnLlamarResidente").disabled = false;
+
 
   botonContinuar.disabled =
     true;
@@ -4326,6 +4372,10 @@ function cerrarModalConfirmacionTelefono() {
 
 function llamarResidenteConfirmacion() {
 
+  if (confirmacionNocturnaGuardiasV3 && llamadaConfirmacionIniciada) {
+    return;
+  }
+
   if (
     !telefonoLlamadaEntradaManual
   ) {
@@ -4343,6 +4393,10 @@ function llamarResidenteConfirmacion() {
 
   llamadaConfirmacionIniciada =
     true;
+
+  if (confirmacionNocturnaGuardiasV3) {
+    document.getElementById("btnLlamarResidente").disabled = true;
+  }
 
 
   document
@@ -7229,6 +7283,21 @@ function registrarEntrada() {
 
   }
 
+  const calleContacto = document.getElementById("calle").value;
+  const numeroContacto = document.getElementById("numero").value;
+
+  if (calleContacto && numeroContacto) {
+    if (contactoGuardiasPendienteV3) {
+      mensaje("Espera a que se cargue la configuración del domicilio.", "error");
+      return;
+    }
+    if (horarioContactoGuardiasV3 !== horarioNocturnoLocalGuardiasV3_()) {
+      cargarContactoEntradaManual();
+      mensaje("Verificando la configuración del domicilio. Después continúa el registro.", "error");
+      return;
+    }
+  }
+
   if (
     requiereConfirmacionNip
   ) {
@@ -8004,6 +8073,9 @@ function volverMenuPrincipalDespuesProveedor() {
 
 
 function limpiarEntrada() {
+
+  reiniciarHorarioContactoGuardiasV3_();
+  solicitudContactoGuardiasV3++;
 
   /*
    * Un registro nuevo siempre inicia sin conservar
