@@ -3386,6 +3386,32 @@ async function iniciarMensajesForegroundResidente() {
             ? payload.data
             : {};
 
+        if (
+  String(datos.tipo || "") === "ALERTA_VECINAL"
+) {
+  if (
+    "serviceWorker" in navigator &&
+    "Notification" in window &&
+    Notification.permission === "granted"
+  ) {
+    const registro = await navigator.serviceWorker.ready;
+
+    await registro.showNotification(
+      datos.titulo || "Alerta vecinal",
+      {
+        body: datos.cuerpo || "Tienes una nueva alerta.",
+        icon: "./icon-192.png",
+        badge: "./icon-192.png",
+        data: {
+          url: "./notificaciones.html",
+          tipo: "ALERTA_VECINAL"
+        }
+      }
+    );
+  }
+
+  return;
+}
 
         if (
           String(
