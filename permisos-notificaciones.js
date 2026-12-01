@@ -1,4 +1,4 @@
-/* Arcos del Poniente — permiso obligatorio en el menú V1.
+/* Arcos del Poniente — permiso obligatorio en el menú V2 — revisión silenciosa.
  * No modifica QR, NIP, chat, perfil ni Service Worker.
  * Reutiliza notificacionesRegistrar y el mismo deviceId del perfil.
  */
@@ -20,6 +20,20 @@
   let modal, boton, estado, pagina, ocupado = false, confirmado = false;
   let sdkPromise = null, sesion = '', overflowAnterior = '';
   let ultimaRevision = 0;
+  const REVISION_MS = 30 * 60 * 1000;
+  const CONFIRMACION_KEY = 'arcosPermisoConfirmadoV2';
+  function confirmacionReciente() {
+    try {
+      const c = JSON.parse(sessionStorage.getItem(CONFIRMACION_KEY) || 'null');
+      return c && c.sesion === sesion && c.token === localStorage.getItem(FCM_KEY) &&
+        !!c.token && c.deviceId === localStorage.getItem(DEVICE_KEY) &&
+        Date.now() >= c.fecha && Date.now() - c.fecha < REVISION_MS ? c.fecha : 0;
+    } catch(e) { return 0; }
+  }
+  function invalidarConfirmacion() {
+    confirmado = false; ultimaRevision = 0;
+    try { sessionStorage.removeItem(CONFIRMACION_KEY); } catch(e) {}
+  }
 
   function idAleatorio() {
     if (window.crypto && typeof crypto.randomUUID === 'function') return crypto.randomUUID();
@@ -56,6 +70,7 @@
     modal.focus();
   }
   function desbloquear() {
+    if (modal.hidden) return;
     modal.hidden = true;
     pagina.inert = false;
     pagina.removeAttribute('aria-hidden');
@@ -156,7 +171,7 @@
     });
   }
   function mostrarEstadoPermiso() {
-    confirmado=false;bloquear();
+    invalidarConfirmacion();bloquear();
     const p=permiso();
     if(p==='denied') texto('Las notificaciones están bloqueadas. Actívalas en los ajustes de notificaciones del dispositivo o navegador y vuelve aquí.','VOLVER A COMPROBAR',false);
     else if(p==='incompatible'||!('serviceWorker' in navigator)) texto('Este navegador no admite notificaciones. En iPhone o iPad, abre la aplicación desde su icono en la pantalla de inicio.','VOLVER A COMPROBAR',false);
@@ -170,7 +185,9 @@
     await registrar(token);
     if(permiso()!=='granted'||sessionStorage.getItem('tokenResidente')!==sesion)throw new Error('El permiso o la sesión cambió.');
     localStorage.setItem(FCM_KEY,token);
-    confirmado=true;ultimaRevision=Date.now();desbloquear();
+    confirmado=true;ultimaRevision=Date.now();
+    try { sessionStorage.setItem(CONFIRMACION_KEY, JSON.stringify({sesion,token,deviceId:dispositivoId(),fecha:ultimaRevision})); } catch(e) {}
+    desbloquear();
   }
   async function activar() {
     if(ocupado)return;
@@ -180,23 +197,26 @@
       if(permiso()==='default')await Notification.requestPermission();
       if(permiso()!=='granted'||!('serviceWorker' in navigator)){mostrarEstadoPermiso();return;}
       await verificarRegistro();
-    } catch(e) { confirmado=false;bloquear();texto('No se pudo confirmar la activación. '+e.message,'REINTENTAR',false); }
+    } catch(e) { invalidarConfirmacion();bloquear();texto('No se pudo confirmar la activación. '+e.message,'REINTENTAR',false); }
     finally { ocupado=false; }
   }
   async function revisar() {
     if(ocupado)return;
     if(permiso()!=='granted'||!('serviceWorker' in navigator)){mostrarEstadoPermiso();return;}
     if(confirmado)return;
-    ocupado=true;bloquear();texto('Comprobando el registro de tu dispositivo...','REVISANDO...',true);
+    ocupado=true;
+    // Con permiso concedido, validar sin cubrir el menú.
+    // Si ya estaba bloqueado por una denegación previa, mantenerlo hasta confirmar.
+    if(!modal.hidden)texto('Comprobando el registro de tu dispositivo...','REVISANDO...',true);
     try{await verificarRegistro();}
-    catch(e){confirmado=false;texto('No se pudo confirmar el registro. '+e.message,'REINTENTAR',false);}
+    catch(e){if(permiso()!=='granted'){mostrarEstadoPermiso();}else{invalidarConfirmacion();bloquear();texto('No se pudo confirmar el registro. '+e.message,'REINTENTAR',false);}}
     finally{ocupado=false;}
   }
   function revisarAlVolver() {
     if(document.visibilityState!=='visible')return;
     if(permiso()!=='granted'){if(!ocupado)mostrarEstadoPermiso();return;}
     // Verificar de nuevo tras una pausa prolongada; no registrar cada vez que se enfoca la ventana.
-    if(confirmado&&Date.now()-ultimaRevision>30*60*1000)confirmado=false;
+    if(confirmado&&Date.now()-ultimaRevision>=REVISION_MS)confirmado=false;
     if(!confirmado)revisar();
   }
   function iniciar() {
@@ -205,12 +225,16 @@
     if(!sesion||!datos)return;
     try{const r=JSON.parse(datos);if(!r||!r.nombre||!r.idQr)return;}catch(e){return;}
     pagina=document.querySelector('.pagina');if(!pagina||document.getElementById('arcosPermisoModal'))return;
-    construir();bloquear();revisar();
+    construir();
+    if(permiso()==='granted'&&('serviceWorker' in navigator)) {
+      ultimaRevision=confirmacionReciente(); confirmado=!!ultimaRevision;
+    }
+    revisar();
     document.addEventListener('visibilitychange',revisarAlVolver);
     window.addEventListener('pageshow',revisarAlVolver);
     window.addEventListener('focus',revisarAlVolver);
     // No confiar únicamente en el token guardado: comprobar el permiso durante el uso.
-    setInterval(()=>{if(document.visibilityState==='visible'&&!ocupado&&permiso()!=='granted'&&confirmado)mostrarEstadoPermiso();},3000);
+    setInterval(()=>{if(document.visibilityState==='visible'&&permiso()!=='granted'&&modal.hidden)mostrarEstadoPermiso();},1000);
   }
   if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',iniciar,{once:true});else iniciar();
 })();
