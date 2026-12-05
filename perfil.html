@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html>
 <head>
@@ -306,6 +307,23 @@
       cursor: pointer;
     }
 
+    .vacaciones {
+      margin: 0 0 18px;
+      padding: 15px;
+      border: 1px solid #e2e9ee;
+      border-radius: 18px;
+      background: #f4f7fb;
+    }
+    .vacaciones-fila { display:flex; align-items:center; justify-content:space-between; gap:12px; }
+    .vacaciones-titulo { font-size:16px; font-weight:800; }
+    .vacaciones-texto { color:#718198; font-size:12px; line-height:1.5; margin:10px 0 0; }
+    .vacaciones-switch { flex:none; width:54px; height:32px; border:0; border-radius:20px; background:#aab8c5; position:relative; cursor:pointer; }
+    .vacaciones-switch::after { content:""; position:absolute; width:24px; height:24px; top:4px; left:4px; border-radius:50%; background:white; transition:transform .18s; }
+    .vacaciones-switch[aria-checked="true"] { background:#204d5d; }
+    .vacaciones-switch[aria-checked="true"]::after { transform:translateX(22px); }
+    .vacaciones-switch:disabled { opacity:.5; cursor:default; }
+    .vacaciones-reintentar { margin-top:10px; padding:8px 12px; border:1px solid #cfdbe2; background:white; color:#204d5d; border-radius:10px; font-weight:bold; }
+
   </style>
   <title>Mi perfil</title>
 </head>
@@ -343,6 +361,21 @@
           <div id="casaCabecera" class="casa"></div>
         </div>
       </div>
+
+      <section class="vacaciones" aria-labelledby="tituloVacaciones">
+        <div class="vacaciones-fila">
+          <div>
+            <div id="tituloVacaciones" class="vacaciones-titulo">🏖️ Modo Vacaciones</div>
+            <div id="estadoVacaciones" class="estado-notificacion" role="status">CONSULTANDO...</div>
+          </div>
+          <button id="switchVacaciones" type="button" class="vacaciones-switch"
+            role="switch" aria-labelledby="tituloVacaciones" aria-checked="false"
+            onclick="alternarModoVacaciones()" disabled></button>
+        </div>
+        <p class="vacaciones-texto">Al activarlo, tus QR se suspenden temporalmente y las visitas requieren confirmación telefónica las 24 horas, incluso si tienen NIP. Tus notificaciones seguirán funcionando.</p>
+        <p class="vacaciones-texto">Se guarda automáticamente. Los cambios en caseta pueden tardar hasta 15 minutos en reflejarse.</p>
+        <button id="reintentarVacaciones" class="vacaciones-reintentar" type="button" onclick="cargarModoVacaciones()" hidden>Consultar nuevamente</button>
+      </section>
 
       <div class="datos-fijos">
         <div class="dato">
@@ -513,6 +546,7 @@
   style="display:none;"
 >
 
+  <input type="hidden" id="perfilActivoVacaciones" name="activo">
   <input type="hidden" id="perfilAccion" name="accion">
   <input type="hidden" id="perfilToken" name="token">
   <input type="hidden" id="perfilRequestId" name="requestId">
@@ -585,6 +619,8 @@ let TOKEN_FCM =
     "tokenNotificacionesArcos"
   ) || "";
 
+
+window.registrarTokenConReintento = registrarTokenConReintento;
 
 window.revisarNotificaciones =
   revisarNotificaciones;
@@ -1668,6 +1704,8 @@ function cargarPerfil() {
           "block";
 
 
+      cargarModoVacaciones();
+
       const tokenNotificaciones =
         localStorage.getItem(
           "tokenNotificacionesArcos"
@@ -1706,6 +1744,83 @@ function cargarPerfil() {
 
 }
 
+
+// Modo Vacaciones: el servidor es la fuente del estado.
+let estadoModoVacaciones = null;
+let consultandoModoVacaciones = false;
+
+function leerModoVacaciones(resultado) {
+  if (!resultado || !resultado.ok) return null;
+  const datos = resultado.datos;
+  const valor = datos && typeof datos === "object"
+    ? (datos.activo ?? datos.modoVacaciones ?? datos.MODO_VACACIONES)
+    : (datos ?? resultado.activo ?? resultado.modoVacaciones);
+  if (valor === true || valor === 1) return true;
+  if (valor === false || valor === 0) return false;
+  if (typeof valor !== "string") return null;
+  const texto = valor.trim().toUpperCase();
+  if (["SI", "SÍ", "TRUE", "1"].includes(texto)) return true;
+  if (["NO", "FALSE", "0", ""].includes(texto)) return false;
+  return null;
+}
+
+function pintarModoVacaciones(mensaje) {
+  const boton = document.getElementById("switchVacaciones");
+  const estado = document.getElementById("estadoVacaciones");
+  boton.setAttribute("aria-checked", String(estadoModoVacaciones === true));
+  boton.disabled = consultandoModoVacaciones || estadoModoVacaciones === null;
+  estado.textContent = mensaje || (estadoModoVacaciones === true ? "ACTIVADO" :
+    estadoModoVacaciones === false ? "DESACTIVADO" : "NO DISPONIBLE");
+  estado.className = "estado-notificacion" + (!mensaje && estadoModoVacaciones === true ? " activo" : "");
+  document.getElementById("reintentarVacaciones").hidden = consultandoModoVacaciones || estadoModoVacaciones !== null;
+}
+
+function cargarModoVacaciones() {
+  if (consultandoModoVacaciones || !TOKEN) return;
+  if (OPERACION_PERFIL) {
+    mostrarMensaje("Hay otra operación en curso. Intenta nuevamente.", "error");
+    return;
+  }
+  consultandoModoVacaciones = true;
+  pintarModoVacaciones("CONSULTANDO...");
+  ejecutarOperacionPerfilV3("modoVacacionesObtener", {}, function(resultado) {
+    estadoModoVacaciones = leerModoVacaciones(resultado);
+    consultandoModoVacaciones = false;
+    pintarModoVacaciones();
+  }, function() {
+    estadoModoVacaciones = null;
+    consultandoModoVacaciones = false;
+    pintarModoVacaciones();
+  });
+}
+
+function alternarModoVacaciones() {
+  if (consultandoModoVacaciones || estadoModoVacaciones === null) return;
+  if (OPERACION_PERFIL) {
+    mostrarMensaje("Hay otra operación en curso. Intenta nuevamente.", "error");
+    return;
+  }
+  const nuevo = !estadoModoVacaciones;
+  consultandoModoVacaciones = true;
+  pintarModoVacaciones("GUARDANDO...");
+  function verificarCambio() {
+    ejecutarOperacionPerfilV3("modoVacacionesObtener", {}, function(resultado) {
+      estadoModoVacaciones = leerModoVacaciones(resultado);
+      consultandoModoVacaciones = false;
+      pintarModoVacaciones();
+      mostrarMensaje(estadoModoVacaciones === nuevo ?
+        (nuevo ? "Modo Vacaciones activado." : "Modo Vacaciones desactivado.") :
+        "No se pudo confirmar el cambio. Revisa el estado.", estadoModoVacaciones === nuevo ? "ok" : "error");
+    }, function() {
+      estadoModoVacaciones = null;
+      consultandoModoVacaciones = false;
+      pintarModoVacaciones();
+      mostrarMensaje("No se pudo confirmar el estado. Consulta nuevamente.", "error");
+    });
+  }
+  ejecutarOperacionPerfilV3("modoVacacionesActualizar", { activo: nuevo ? "SI" : "NO" },
+    verificarCambio, verificarCambio);
+}
 
 function pintarPerfil(datos) {
 
@@ -2209,6 +2324,9 @@ function ejecutarOperacionPerfilV3(
         ? datos.plataforma
         : "";
 
+
+  document.getElementById("perfilActivoVacaciones").value =
+    datos && datos.activo != null ? String(datos.activo) : "";
 
   document
     .getElementById(
