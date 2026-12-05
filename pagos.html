@@ -595,7 +595,7 @@ function iniciarPaginaPagos() {
 
   const tokenLimitado =
     sessionStorage.getItem(
-      "tokenPagos"
+      "tokenPagoResidente"
     ) || "";
 
 
@@ -1314,12 +1314,12 @@ function volverEstadoCuenta() {
 function volverLogin() {
 
   sessionStorage.removeItem(
-    "tokenPagos"
+    "tokenPagoResidente"
   );
 
 
   sessionStorage.removeItem(
-    "residentePagos"
+    "residentePago"
   );
 
 
