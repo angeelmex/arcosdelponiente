@@ -467,6 +467,19 @@
     name="requestId"
     value=""
   >
+  <input
+  type="hidden"
+  id="postDispositivo"
+  name="dispositivo"
+  value=""
+>
+
+<input
+  type="hidden"
+  id="postPlataforma"
+  name="plataforma"
+  value=""
+>
 
 </form>
 
@@ -806,6 +819,71 @@ function detectarEnter(evento) {
 }
 
 
+  
+/*************************************************
+ * IDENTIFICAR DISPOSITIVO PARA HISTORIAL LOGIN
+ *************************************************/
+
+function detectarDispositivoLoginV1_() {
+
+  const agente = navigator.userAgent || "";
+
+  let dispositivo = "Desconocido";
+  let sistema = "Desconocido";
+
+  if (/iPhone/i.test(agente)) {
+
+    dispositivo = "iPhone";
+    sistema = "iOS";
+
+  } else if (
+    /iPad/i.test(agente) ||
+    (
+      /Macintosh/i.test(agente) &&
+      navigator.maxTouchPoints > 1
+    )
+  ) {
+
+    dispositivo = "iPad";
+    sistema = "iPadOS";
+
+  } else if (/Android/i.test(agente)) {
+
+    dispositivo = "Android";
+    sistema = "Android";
+
+  } else if (/Windows/i.test(agente)) {
+
+    dispositivo = "Computadora";
+    sistema = "Windows";
+
+  } else if (/Macintosh|Mac OS X/i.test(agente)) {
+
+    dispositivo = "Mac";
+    sistema = "macOS";
+
+  } else if (/Linux/i.test(agente)) {
+
+    dispositivo = "Computadora";
+    sistema = "Linux";
+
+  }
+
+  const modo = estaAbiertaComoAppInstalada()
+    ? "APP INSTALADA"
+    : "NAVEGADOR";
+
+  return {
+
+    dispositivo: dispositivo,
+
+    plataforma: sistema + " / " + modo
+
+  };
+
+}
+
+
 /*************************************************
  * LOGIN
  *************************************************/
@@ -888,11 +966,29 @@ function iniciarSesion() {
       requestLoginActual;
 
 
-  document
-    .getElementById(
-      "formLogin"
-    )
-    .submit();
+  
+const infoDispositivo =
+  detectarDispositivoLoginV1_();
+
+document
+  .getElementById(
+    "postDispositivo"
+  )
+  .value =
+    infoDispositivo.dispositivo;
+
+document
+  .getElementById(
+    "postPlataforma"
+  )
+  .value =
+    infoDispositivo.plataforma;
+
+document
+  .getElementById(
+    "formLogin"
+  )
+  .submit();
 
 
   if (
