@@ -701,7 +701,16 @@
 <body>
 
 
-<div class="pagina">
+<div id="arcosInicioSeguro"
+     style="padding:30px;text-align:center;">
+  <h3>Comprobando acceso...</h3>
+  <p>Estamos verificando tu dispositivo.</p>
+  <button onclick="location.reload()">
+    REINTENTAR
+  </button>
+</div>
+
+<div class="pagina" inert style="visibility:hidden;">
 
   <div class="contenedor">
 
@@ -3657,8 +3666,7 @@ document.addEventListener(
 
 </script>
 
-<script src="./permisos-notificaciones-v2.js"></script>
-  
+<script src="./permisos-notificaciones-v3.js"></script>
 </body>
 
 </html>
