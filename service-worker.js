@@ -41,7 +41,7 @@ const URL_NOTIFICACIONES =
   "./notificaciones.html";
 
 const VERSION_SW =
-  "2026.10.27-cache-seguro-v3";
+  "2026.12.13-seguridad";
 
 const CACHE_FLAGS_NOTIFICACIONES_V3 =
   "arcos-flags-v3";
@@ -55,10 +55,10 @@ const FLAG_NUEVA_NOTIFICACION_V3 =
  * ni resultados personalizados de Apps Script.
  */
 const CACHE_INICIO_SEGURO_V3 =
-  "arcos-shell-seguro-v3-20261027";
+  "arcos-shell-seguro-v3-20261213";
 
 const CACHE_PAGINAS_SEGURO_V3 =
-  "arcos-paginas-seguro-v3-20261027";
+  "arcos-paginas-seguro-v3-20261213";
 
 const ARCHIVOS_INICIALES_SEGURO_V3 = [
   "./index.html",
