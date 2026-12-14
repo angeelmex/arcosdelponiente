@@ -883,12 +883,37 @@ function detectarDispositivoLoginV1_() {
 
 }
 
+  /*************************************************
+ * RESTRICCION DE DISPOSITIVOS 13DIC26
+ *************************************************/
+
+function dispositivoPermitidoLogin13DIC26_() {
+
+  const info = detectarDispositivoLoginV1_();
+
+  return (
+    info.dispositivo === "iPhone" ||
+    info.dispositivo === "iPad" ||
+    info.dispositivo === "Android"
+  );
+
+}
 
 /*************************************************
  * LOGIN
  *************************************************/
 
 function iniciarSesion() {
+
+  if (!dispositivoPermitidoLogin13DIC26_()) {
+
+    mostrarError(
+      "Por motivos de seguridad, la aplicación de residentes únicamente está disponible desde celulares y tabletas compatibles."
+    );
+
+    return;
+
+  }
 
   if (
     loginEnProceso
